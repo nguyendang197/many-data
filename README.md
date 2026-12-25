@@ -1,4 +1,4 @@
-# In Nutshells
+# Many-Data
 
 [![MIT License](https://img.shields.io/badge/license-MIT-brightgreen)](https://github.com/nguyendang197/many-data/blob/master/LICENSE)
 
