@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router";
 import { getUSUniversities } from "../../../services/data-service";
-import Title from "antd/es/typography/Title";
-import { Table } from "antd";
+import { Button, Flex, Spin, Table, Typography } from "antd";
+
+const { Link, Text } = Typography;
 
 const Home = () => {
-  const location = useLocation();
+  const [loading, setLoading] = useState<boolean>(false);
+  const [random, setRandom] = useState<number>(0);
   const [dataSource, setDataSource] = useState<any>([]);
   const columns = [
     {
@@ -24,43 +25,66 @@ const Home = () => {
       key: "website",
       render: (website: string) => {
         return (
-          <a href={website} target="_blank">
+          <Link href={website} target="_blank">
             {website}
-          </a>
+          </Link>
         );
       },
     },
   ];
 
+  /**
+   * Get many U.S. university data
+   */
   const getManyData = async () => {
     try {
       const result = await getUSUniversities();
-      setDataSource(result.data);
+      setDataSource(
+        result.data.map((element: any, index: number) => {
+          element.key = index; // Set unique keys for Ant table's datasource
+          return element;
+        }),
+      );
     } catch (err: any) {
       console.log(err);
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    getManyData();
-  }, []);
+  /**
+   * Reload data
+   */
+  const reloadData = () => {
+    setLoading(true);
+    setRandom(Math.random() * 10);
+  };
 
-  // With many thanks to: https://blog.stackademic.com/how-to-cancel-api-calls-like-an-expert-5195a6a3960d
-  // Signal the abort controller whenever pages are changed so that API calls can be aborted
   useEffect(() => {
+    /**
+     * With many thanks to: https://blog.stackademic.com/how-to-cancel-api-calls-like-an-expert-5195a6a3960d
+     * Signal the abort controller whenever pages are changed so that API calls can be aborted
+     */
     const abortController = new AbortController();
+
+    getManyData();
 
     return () => {
       abortController.abort();
-      console.log("aborted");
     };
-  }, [location]);
+  }, [random]);
 
   return (
-    <>
-      <Title level={4}>Many-Data</Title>
-      <Table dataSource={dataSource} columns={columns} />
-    </>
+    <div className="container">
+      <Button type="primary" onClick={reloadData}>
+        Reload data
+      </Button>
+      <Flex vertical>
+        <Spin spinning={loading}>
+          <Table dataSource={dataSource} columns={columns} />
+        </Spin>
+      </Flex>
+    </div>
   );
 };
 
