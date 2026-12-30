@@ -5,3 +5,5 @@
 ## Introduction
 
 A small project with a purpose of demonstrating large dataset rendering so that there can be an example to look at in the future, when one faces dealing with many data during web programming.
+
+The application also uses AbortController to cancel web requests and a cleanup function of useEffect to effectively resolve situations that can cost performance.
