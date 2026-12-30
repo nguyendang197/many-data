@@ -76,9 +76,11 @@ const Home = () => {
 
   return (
     <div className="container">
-      <Button type="primary" onClick={reloadData}>
-        Reload data
-      </Button>
+      <Flex style={{ marginBottom: "10px", justifyContent: "flex-end" }}>
+        <Button type="primary" onClick={reloadData}>
+          Reload data
+        </Button>
+      </Flex>
       <Flex vertical>
         <Spin spinning={loading}>
           <Table dataSource={dataSource} columns={columns} />
