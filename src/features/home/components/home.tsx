@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getUSUniversities } from "../../../services/data-service";
 import { Button, Flex, Spin, Table, Typography } from "antd";
 
-const { Link, Text } = Typography;
+const { Link } = Typography;
 
 const Home = () => {
   const [loading, setLoading] = useState<boolean>(false);

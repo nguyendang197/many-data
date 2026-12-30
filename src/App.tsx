@@ -2,9 +2,10 @@ import "./App.scss";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router";
 import { Home } from "./features/home/components/home";
 import { About } from "./features/about/components/about";
-import { Layout, Menu } from "antd";
-import { Content, Header } from "antd/es/layout/layout";
-import Text from "antd/es/typography/Text";
+import { Layout, Menu, Typography } from "antd";
+
+const { Content, Header } = Layout;
+const { Text } = Typography;
 
 function App() {
   const menuItems: any[] = [
